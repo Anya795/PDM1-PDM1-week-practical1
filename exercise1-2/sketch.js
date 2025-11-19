@@ -2,6 +2,13 @@ let x = 50;
 let y = 50;
 let speedX = 3;
 let speedY = 3;
+let mySound;
+
+function preload(){
+    mySound = loadSound("assets/159376__greenhourglass__boing1.wav")
+}
+
+
 
 function setup() {
     createCanvas(600, 400);
@@ -15,6 +22,7 @@ function draw() {
     }
     if (y < 50 || y > height - 50) {
         speedY *= -1;
+        mySound.play();
     }
     x += speedX;
     y += speedY;
